@@ -187,7 +187,7 @@ namespace TboxWebdav.Server.AspNetCore.Models
                     opt.Message = "使用 AuthMode: None 时，必须指定 Cookie 或者 UserToken 用于新云盘认证。";
                     return opt;
                 }
-                if (root.AuthMode == AppAuthMode.Custom || root.AuthMode == AppAuthMode.Mixed)
+                if ((root.AuthMode == AppAuthMode.Custom || root.AuthMode == AppAuthMode.Mixed) && root.Users != null)
                     foreach (var user in root.Users)
                     {
                         if (user.UserName == null)
